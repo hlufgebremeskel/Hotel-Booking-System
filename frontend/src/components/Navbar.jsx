@@ -146,18 +146,6 @@ export default function Navbar() {
     return location.pathname.startsWith(path);
   };
 
-  const handleExploreProperties = () => {
-    setMobileOpen(false);
-    if (location.pathname === '/') {
-      const target = document.getElementById('properties');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    navigate('/#properties');
-  };
-
   const navLinkSx = (active) => ({
     px: 1.75,
     py: 1,
@@ -211,7 +199,11 @@ export default function Navbar() {
               <Button component={Link} to="/" sx={navLinkSx(isActive('/'))}>
                 Home
               </Button>
-              <Button onClick={handleExploreProperties} sx={navLinkSx(false)}>
+              <Button
+                component={Link}
+                to="/hotels"
+                sx={navLinkSx(isActive('/hotels') || isActive('/hotel/'))}
+              >
                 Properties
               </Button>
               {user && (
@@ -423,7 +415,13 @@ export default function Navbar() {
             <ListItemIcon sx={{ minWidth: 36 }}><Home size={18} /></ListItemIcon>
             <ListItemText primary="Home" />
           </ListItemButton>
-          <ListItemButton onClick={handleExploreProperties} sx={{ borderRadius: 2, mb: 0.5 }}>
+          <ListItemButton
+            component={Link}
+            to="/hotels"
+            onClick={() => setMobileOpen(false)}
+            selected={isActive('/hotels') || isActive('/hotel/')}
+            sx={{ borderRadius: 2, mb: 0.5 }}
+          >
             <ListItemIcon sx={{ minWidth: 36 }}><Building2 size={18} /></ListItemIcon>
             <ListItemText primary="Properties" />
           </ListItemButton>
