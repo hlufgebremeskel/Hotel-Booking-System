@@ -13,6 +13,7 @@ import Users from './pages/admin/Users';
 
 // Customer Pages
 import Home from './pages/customer/Home';
+import HotelListing from './pages/customer/HotelListing';
 import HotelDetails from './pages/customer/HotelDetails';
 import Booking from './pages/customer/Booking';
 import MyBookings from './pages/customer/MyBookings';
@@ -34,6 +35,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/" element={<Home />} />
+        <Route path="/hotels" element={<HotelListing />} />
         <Route path="/hotel/:id" element={<HotelDetails />} />
         <Route path="/booking/:roomId" element={
           <ProtectedRoute>
