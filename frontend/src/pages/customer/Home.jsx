@@ -214,10 +214,14 @@ export default function Home() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    const section = document.getElementById('properties');
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (selectedCity !== 'all') params.set('city', selectedCity);
+    if (checkIn) params.set('checkIn', checkIn);
+    if (checkOut) params.set('checkOut', checkOut);
+    if (Number(guests) > 1) params.set('guests', String(guests));
+    const qs = params.toString();
+    navigate(qs ? `/hotels?${qs}` : '/hotels');
   };
 
   const resetFilters = () => {
@@ -814,6 +818,21 @@ export default function Home() {
                 </Grid>
               ))}
             </Grid>
+          )}
+
+          {!loading && hotels.length > 0 && (
+            <Box sx={{ mt: 5, textAlign: 'center' }}>
+              <Button
+                component={Link}
+                to="/hotels"
+                variant="outlined"
+                size="large"
+                endIcon={<ArrowRight size={17} />}
+                sx={{ px: 3.5 }}
+              >
+                Explore All Properties & Advanced Filters
+              </Button>
+            </Box>
           )}
         </Container>
       </Box>
