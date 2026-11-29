@@ -79,6 +79,9 @@ export default function Footer() {
               <MuiLink component={Link} to="/" underline="hover" sx={{ color: 'rgba(250,248,245,0.78)', fontSize: '0.9rem', '&:hover': { color: '#FFFFFF' } }}>
                 Home
               </MuiLink>
+              <MuiLink component={Link} to="/hotels" underline="hover" sx={{ color: 'rgba(250,248,245,0.78)', fontSize: '0.9rem', '&:hover': { color: '#FFFFFF' } }}>
+                All Properties
+              </MuiLink>
               <MuiLink component={Link} to="/#properties" underline="hover" sx={{ color: 'rgba(250,248,245,0.78)', fontSize: '0.9rem', '&:hover': { color: '#FFFFFF' } }}>
                 Featured Hotels
               </MuiLink>
