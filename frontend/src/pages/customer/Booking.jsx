@@ -43,29 +43,16 @@ import {
 } from 'lucide-react';
 import api from '../../api/api';
 import { useNotification } from '../../components/common/notificationContext';
+import {
+  addDaysIso,
+  EMAIL_REGEX,
+  getTodayIso,
+  getTomorrowIso,
+  nightsBetween,
+} from '../../utils/dateUtils';
 import { getRoomImage } from '../../utils/hotelMedia';
 
-function getTodayIso() {
-  return new Date().toISOString().split('T')[0];
-}
-
-function getTomorrowIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().split('T')[0];
-}
-
-function nightsBetween(startStr, endStr) {
-  if (!startStr || !endStr) return 0;
-  const start = new Date(startStr);
-  const end = new Date(endStr);
-  const diff = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-  return Number.isFinite(diff) && diff > 0 ? diff : 0;
-}
-
 const BOOKING_STEPS = ['Room & Dates', 'Guest Details', 'Confirmation'];
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Booking() {
   const { roomId } = useParams();
@@ -170,9 +157,7 @@ export default function Booking() {
       setForm((prev) => {
         let nextOut = prev.check_out;
         if (value && (!nextOut || nextOut <= value)) {
-          const d = new Date(value);
-          d.setDate(d.getDate() + 1);
-          nextOut = d.toISOString().split('T')[0];
+          nextOut = addDaysIso(value, 1);
         }
         return { ...prev, check_in: value, check_out: nextOut };
       });
