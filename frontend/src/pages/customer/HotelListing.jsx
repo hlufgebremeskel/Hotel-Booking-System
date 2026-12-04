@@ -41,23 +41,8 @@ import {
   X,
 } from 'lucide-react';
 import api from '../../api/api';
+import { addDaysIso, getTodayIso, getTomorrowIso, nightsBetween } from '../../utils/dateUtils';
 import { getHotelImage } from '../../utils/hotelMedia';
-
-function getTodayIso() {
-  return new Date().toISOString().split('T')[0];
-}
-
-function getTomorrowIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().split('T')[0];
-}
-
-function nightsBetween(a, b) {
-  if (!a || !b) return 0;
-  const ms = new Date(b) - new Date(a);
-  return ms > 0 ? Math.ceil(ms / 86400000) : 0;
-}
 
 const SORT_OPTIONS = [
   { value: 'recommended', label: 'Available First' },
@@ -452,9 +437,7 @@ export default function HotelListing() {
   const handleSelectCheckIn = (val) => {
     setCheckIn(val);
     if (checkOut && val && checkOut <= val) {
-      const nd = new Date(val);
-      nd.setDate(nd.getDate() + 1);
-      setCheckOut(nd.toISOString().split('T')[0]);
+      setCheckOut(addDaysIso(val, 1));
     }
   };
 
