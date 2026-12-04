@@ -33,17 +33,8 @@ import {
   X,
 } from 'lucide-react';
 import api from '../../api/api';
+import { addDaysIso, getTodayIso, getTomorrowIso } from '../../utils/dateUtils';
 import { getHotelImage, HERO_IMAGE } from '../../utils/hotelMedia';
-
-function getTodayIso() {
-  return new Date().toISOString().split('T')[0];
-}
-
-function getTomorrowIso() {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  return tomorrow.toISOString().split('T')[0];
-}
 
 const HOSPITALITY_PILLARS = [
   {
@@ -233,9 +224,7 @@ export default function Home() {
   const handleSelectCheckIn = (val) => {
     setCheckIn(val);
     if (checkOut && val && checkOut <= val) {
-      const nextDay = new Date(val);
-      nextDay.setDate(nextDay.getDate() + 1);
-      setCheckOut(nextDay.toISOString().split('T')[0]);
+      setCheckOut(addDaysIso(val, 1));
     }
   };
 
