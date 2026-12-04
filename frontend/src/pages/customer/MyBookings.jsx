@@ -41,26 +41,8 @@ import {
 import api from '../../api/api';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { useNotification } from '../../components/common/notificationContext';
+import { formatDisplayDate, nightsBetween } from '../../utils/dateUtils';
 import { getHotelImage } from '../../utils/hotelMedia';
-
-function formatDisplayDate(value) {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
-
-function nightsBetween(startStr, endStr) {
-  if (!startStr || !endStr) return 0;
-  const start = new Date(startStr);
-  const end = new Date(endStr);
-  const diff = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-  return Number.isFinite(diff) && diff > 0 ? diff : 0;
-}
 
 const STATUS_META = {
   confirmed: {
