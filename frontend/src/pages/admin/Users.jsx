@@ -41,15 +41,7 @@ import {
 import api from '../../api/api';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { useNotification } from '../../components/common/notificationContext';
-
-function formatDate(dateString) {
-  if (!dateString) return '—';
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return String(dateString);
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { EMAIL_REGEX, formatDisplayDate } from '../../utils/dateUtils';
 
 export default function Users() {
   const { notify } = useNotification();
@@ -334,7 +326,7 @@ export default function Users() {
                         </TableCell>
                         <TableCell>
                           <Typography variant="body2" color="text.secondary" className="tabular-nums">
-                            {formatDate(u.created_at)}
+                            {formatDisplayDate(u.created_at)}
                           </Typography>
                         </TableCell>
                         <TableCell align="right">
