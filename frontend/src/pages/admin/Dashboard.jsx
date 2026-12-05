@@ -29,13 +29,7 @@ import {
   Users,
 } from 'lucide-react';
 import api from '../../api/api';
-
-function formatShortDate(value) {
-  if (!value) return '—';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
+import { formatDisplayDate } from '../../utils/dateUtils';
 
 const BOOKING_BADGE = {
   confirmed: { label: 'Confirmed', bg: '#EAF2FA', color: '#235789' },
@@ -407,7 +401,7 @@ export default function Dashboard() {
                             </TableCell>
                             <TableCell>
                               <Typography variant="caption" className="tabular-nums">
-                                {formatShortDate(b.check_in)} → {formatShortDate(b.check_out)}
+                                {formatDisplayDate(b.check_in)} → {formatDisplayDate(b.check_out)}
                               </Typography>
                             </TableCell>
                             <TableCell>
