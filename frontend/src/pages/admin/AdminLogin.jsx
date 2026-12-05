@@ -28,9 +28,8 @@ import {
 } from 'lucide-react';
 import api from '../../api/api';
 import { useNotification } from '../../components/common/notificationContext';
+import { EMAIL_REGEX } from '../../utils/dateUtils';
 import { HERO_IMAGE } from '../../utils/hotelMedia';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AdminLogin() {
   const navigate = useNavigate();
