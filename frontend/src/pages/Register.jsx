@@ -31,8 +31,7 @@ import {
 } from 'lucide-react';
 import api from '../api/api';
 import { useNotification } from '../components/common/notificationContext';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { EMAIL_REGEX } from '../utils/dateUtils';
 
 const ACCOUNT_BENEFITS = [
   {
