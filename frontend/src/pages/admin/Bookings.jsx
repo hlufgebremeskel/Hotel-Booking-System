@@ -33,13 +33,7 @@ import {
 import api from '../../api/api';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { useNotification } from '../../components/common/notificationContext';
-
-function formatShortDate(value) {
-  if (!value) return '—';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
+import { formatDisplayDate } from '../../utils/dateUtils';
 
 const BOOKING_STATUS_META = {
   confirmed: { label: 'Confirmed', bg: '#EAF2FA', color: '#235789' },
@@ -324,7 +318,7 @@ export default function Bookings() {
                         </TableCell>
                         <TableCell>
                           <Typography variant="body2" className="tabular-nums">
-                            {formatShortDate(booking.check_in)} → {formatShortDate(booking.check_out)}
+                            {formatDisplayDate(booking.check_in)} → {formatDisplayDate(booking.check_out)}
                           </Typography>
                         </TableCell>
                         <TableCell>
